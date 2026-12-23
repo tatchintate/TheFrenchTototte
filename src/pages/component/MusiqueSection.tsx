@@ -1,4 +1,5 @@
 import telephone from "../../assets/img/telephone-musique.mp4";
+import telephonePoster from "../../assets/img/telephone-musique-poster.webp";
 import { reveal } from "../../lib/reveal";
 
 export default function MusiqueSection() {
@@ -19,6 +20,7 @@ export default function MusiqueSection() {
           muted
           playsInline
           preload="none"
+          poster={telephonePoster}
           src={telephone}
           className="w-full aspect-[736/383] object-cover block mix-blend-multiply"
           aria-label="Animation : la tototte connectée en Bluetooth à un téléphone qui joue de la musique"

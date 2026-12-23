@@ -1,4 +1,5 @@
 import heroVideo from "../../assets/img/hero.mp4";
+import heroPoster from "../../assets/img/hero-poster.webp";
 import france from "../../assets/img/france.svg";
 import { reveal } from "../../lib/reveal";
 import ScrollCue from "./ScrollCue";
@@ -14,6 +15,7 @@ export default function HeroSection() {
           muted
           playsInline
           preload="auto"
+          poster={heroPoster}
           className="w-full h-full object-cover animate-zoom-hero"
           src={heroVideo}
         />
