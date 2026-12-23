@@ -35,11 +35,65 @@
   --color-creme: #faf6f3;
   --color-sable: #ebe0d8;
   --color-lavande: #f1effc;
+
+  /* Animations : classes animate-float, animate-float-lent, animate-respire, animate-fondu, animate-pop */
+  --ease-luxe: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-float: flotte 5s ease-in-out infinite;
+  --animate-float-lent: flotte-lent 9s ease-in-out infinite;
+  --animate-respire: respire 7s ease-in-out infinite;
+  --animate-fondu: fondu 0.7s var(--ease-luxe) both;
+  --animate-pop: pop 0.5s var(--ease-luxe);
+  --animate-zoom-hero: zoom-hero 2.8s var(--ease-luxe) both;
+  --animate-indice: indice 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes flotte {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes flotte-lent {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(1.5deg); }
+  }
+  @keyframes respire {
+    0%, 100% { transform: scale(0.94); opacity: 0.75; }
+    50% { transform: scale(1.06); opacity: 1; }
+  }
+  @keyframes fondu {
+    from { opacity: 0; transform: scale(1.03); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  @keyframes zoom-hero {
+    from { transform: scale(1.08); }
+    to { transform: scale(1); }
+  }
+  /* Point qui glisse le long du trait « découvrir » */
+  @keyframes indice {
+    0% { top: 0; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  /* La barre de navigation est fixe : on décale les ancres pour ne pas cacher le haut des sections */
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  /* Sécurité : aucun élément décoratif ne doit élargir la page sur mobile */
+  html,
+  body {
+    overflow-x: clip;
   }
 
   body {
@@ -55,5 +109,48 @@
     font-family: var(--font-title);
     font-weight: 700;
     line-height: 1.05;
+  }
+}
+
+/* Apparition au défilement : ajouter data-reveal (et --d pour un délai).
+   La classe js-reveal n'est posée que si le JS tourne : sans JS, tout reste visible. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(6px);
+  transition:
+    opacity 1.1s var(--ease-luxe) var(--d, 0ms),
+    transform 1.1s var(--ease-luxe) var(--d, 0ms),
+    filter 1.1s var(--ease-luxe) var(--d, 0ms),
+    translate 0.6s var(--ease-luxe),
+    scale 0.6s var(--ease-luxe),
+    box-shadow 0.6s var(--ease-luxe);
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Trait vertical qui se dessine de haut en bas */
+.js-reveal [data-reveal] .trait {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0ms) + 400ms);
+}
+
+.js-reveal [data-reveal].is-visible .trait {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

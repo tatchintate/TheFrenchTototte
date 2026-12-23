@@ -1,4 +1,5 @@
 import telephone from "../../assets/img/telephone-musique.mp4";
+import { reveal } from "../../lib/reveal";
 
 export default function MusiqueSection() {
   return (
@@ -11,7 +12,7 @@ export default function MusiqueSection() {
       }}
     >
       {/* Cadre ≈736 × 383 px, bordure fine, sans fond : le beige passe au travers */}
-      <div className="max-w-[736px] mx-auto rounded border border-[#bcaea8] overflow-hidden">
+      <div {...reveal()} className="max-w-[736px] mx-auto rounded border border-[#bcaea8] overflow-hidden">
         <video
           autoPlay
           loop
@@ -25,11 +26,11 @@ export default function MusiqueSection() {
       </div>
 
       <div className="mt-16 md:mt-[70px] max-w-[650px] mx-auto grid md:grid-cols-[347px_1fr] gap-8">
-        <h2 className="font-medium text-[44px] md:text-[56px]">
+        <h2 {...reveal()} className="font-medium text-[44px] md:text-[56px]">
           suçotez <br /> vos titres <br /> préférés
         </h2>
 
-        <div>
+        <div {...reveal(150)}>
           <span className="inline-flex items-center gap-2 border border-prune/40 rounded px-3 py-1.5 text-[11px] text-[#5f3d42]">
             <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor" aria-hidden="true">
               <path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.36 0 .7.08 1 .21V5.5l11-2v12a2.5 2.5 0 1 1-2.5-2.5c.36 0 .7.08 1 .21V7.3l-8 1.45v9.75Z" />

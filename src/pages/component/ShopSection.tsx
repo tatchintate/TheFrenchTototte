@@ -3,6 +3,7 @@ import sceneFace from "../../assets/img/tototte-scene-face.webp";
 import scenePlug from "../../assets/img/tototte-scene-plug.webp";
 import profil from "../../assets/img/tototte-profil-plug.webp";
 import Footer, { Coq } from "./Footer";
+import { reveal } from "../../lib/reveal";
 
 const PRIX_TOTOTTE = 99;
 
@@ -72,8 +73,8 @@ function Pastilles({
             aria-label={o.nom}
             aria-pressed={choix === o.nom}
             title={o.nom}
-            className={`w-9 h-9 rounded-full border border-prune/10 transition ring-offset-2 ring-offset-lavande ${
-              choix === o.nom ? "ring-2 ring-prune" : "hover:scale-110"
+            className={`w-9 h-9 rounded-full border border-prune/10 transition-all duration-300 ring-offset-2 ring-offset-lavande ${
+              choix === o.nom ? "ring-2 ring-prune scale-105" : "hover:scale-110"
             }`}
             style={{ background: o.couleur }}
           />
@@ -104,22 +105,22 @@ export default function ShopSection() {
     <>
       {/* 9. Personnalisation — maquette : bloc ≈1446 px, carrousel ≈961 × 540 px, colonne de 395 px */}
       <section id="personnaliser" className="bg-[#f0effd] px-6 pt-24 md:pt-[280px] pb-24 md:pb-[185px]">
-        <div className="max-w-[1446px] mx-auto grid md:grid-cols-[1fr_395px] gap-12 md:gap-[90px]">
+        <div className="max-w-[1446px] mx-auto grid lg:grid-cols-[1fr_395px] gap-12 lg:gap-[90px]">
           {/* Carrousel */}
-          <div className="md:sticky md:top-10 self-start">
+          <div {...reveal()} className="lg:sticky lg:top-24 self-start">
             <div className="relative rounded-md overflow-hidden bg-[#d4d4d4] aspect-[961/540]">
               <img
                 key={photo}
                 src={photos[photo].src}
                 alt={photos[photo].alt}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover animate-fondu"
               />
               {photo > 0 && (
                 <button
                   type="button"
                   onClick={() => setPhoto(photo - 1)}
                   aria-label="Photo précédente"
-                  className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-prune text-sm shadow-sm"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-prune text-sm shadow-sm transition-[scale,background-color] duration-300 hover:scale-110 animate-fondu"
                 >
                   ‹
                 </button>
@@ -128,7 +129,7 @@ export default function ShopSection() {
                 type="button"
                 onClick={() => setPhoto((photo + 1) % photos.length)}
                 aria-label="Photo suivante"
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-prune text-sm shadow-sm"
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-prune text-sm shadow-sm transition-[scale,background-color] duration-300 hover:scale-110"
               >
                 ›
               </button>
@@ -139,7 +140,7 @@ export default function ShopSection() {
                     type="button"
                     onClick={() => setPhoto(i)}
                     aria-label={`Voir la photo ${i + 1}`}
-                    className={`h-1.5 w-1.5 rounded-full transition ${i === photo ? "bg-prune" : "bg-prune/25"}`}
+                    className={`h-1.5 rounded-full transition-all duration-500 ${i === photo ? "w-5 bg-prune" : "w-1.5 bg-prune/25 hover:bg-prune/50"}`}
                   />
                 ))}
               </div>
@@ -148,7 +149,7 @@ export default function ShopSection() {
 
           {/* Options : ≈125 px entre les groupes, comme sur la maquette */}
           <div className="flex flex-col gap-16 md:gap-[125px]">
-            <div>
+            <div {...reveal(120)}>
               <h2 className="font-medium text-[44px] md:text-[52px]">
                 personnalisez <br /> votre tototte
               </h2>
@@ -158,6 +159,7 @@ export default function ShopSection() {
               </p>
             </div>
 
+            <div {...reveal()}>
             <Pastilles
               titre="finition"
               sousTitre="Choisissez votre favorite"
@@ -165,7 +167,9 @@ export default function ShopSection() {
               choix={finition}
               onChange={changer(setFinition)}
             />
+            </div>
 
+            <div {...reveal()}>
             <Pastilles
               titre="ornement"
               sousTitre="Choisissez votre pierre précieuse"
@@ -173,16 +177,17 @@ export default function ShopSection() {
               choix={ornement}
               onChange={changer(setOrnement)}
             />
+            </div>
 
-            <fieldset>
+            <fieldset {...reveal()}>
               <legend className="font-title font-medium text-[30px] leading-none">pack saveur</legend>
               <p className="mt-2 text-[11px] text-prune/60">Choisissez votre pack de saveurs</p>
               <div className="mt-5 flex flex-col gap-1">
                 {packs.map((p) => (
                   <label
                     key={p.id}
-                    className={`flex items-center justify-between gap-4 px-6 h-[75px] rounded-sm border cursor-pointer transition ${
-                      packId === p.id ? "border-prune/60 bg-white/40" : "border-transparent hover:border-prune/20"
+                    className={`flex items-center justify-between gap-4 px-6 h-[75px] rounded-sm border cursor-pointer transition-all duration-500 ${
+                      packId === p.id ? "border-prune/60 bg-white/50 shadow-[0_8px_24px_rgba(79,48,53,0.08)]" : "border-transparent hover:border-prune/20 hover:translate-x-1"
                     }`}
                   >
                     <input
@@ -216,9 +221,9 @@ export default function ShopSection() {
         <Coq />
 
         <section id="panier" className="relative px-6 pt-20">
-          <div className="max-w-[1446px] mx-auto grid md:grid-cols-[1fr_395px] gap-12 md:gap-[90px]">
-            <div className="hidden md:block" />
-            <div>
+          <div className="max-w-[1446px] mx-auto grid lg:grid-cols-[1fr_395px] gap-12 lg:gap-[90px]">
+            <div className="hidden lg:block" />
+            <div {...reveal()}>
               <h2 className="font-medium text-[34px] md:text-[40px]">votre panier est prêt</h2>
               <p className="mt-2 text-[11px] text-white/40">Récapitulatif de votre commande</p>
 
@@ -241,7 +246,10 @@ export default function ShopSection() {
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt>Prix</dt>
-                  <dd>{euros(total)}</dd>
+                  {/* Le prix « saute » légèrement quand il change */}
+                  <dd key={total} className="animate-pop font-bold">
+                    {euros(total)}
+                  </dd>
                 </div>
               </dl>
 
@@ -271,7 +279,7 @@ export default function ShopSection() {
               <button
                 type="button"
                 onClick={() => setAjoute(true)}
-                className={`mt-6 w-full h-9 rounded-sm text-[11px] transition ${
+                className={`relative overflow-hidden mt-6 w-full h-9 rounded-sm text-[11px] transition-colors duration-500 before:absolute before:inset-y-0 before:-left-1/2 before:w-1/2 before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent before:-skew-x-12 before:-translate-x-full hover:before:translate-x-[400%] before:transition-transform before:duration-1000 ${
                   ajoute ? "bg-white text-prune" : "bg-[#6b4d53] hover:bg-white hover:text-prune"
                 }`}
               >

@@ -6,6 +6,8 @@ import bacon from "../../assets/img/plug-bacon.webp";
 import tricolore from "../../assets/img/plug-tricolore.webp";
 import moustache from "../../assets/img/plug-moustache.webp";
 import raisin from "../../assets/img/plug-raisin.webp";
+import { reveal } from "../../lib/reveal";
+import Compteur from "./Compteur";
 
 const plugs = [
   { src: rouge, nom: "Fraise" },
@@ -33,15 +35,18 @@ export default function PlugSection() {
           }}
         />
         <ul className="relative flex justify-center gap-1.5 sm:gap-3 md:gap-4">
-          {plugs.map((p) => (
-            <li key={p.nom} className="group">
+          {plugs.map((p, i) => (
+            <li key={p.nom} {...reveal(i * 90)} className="group">
+              {/* Chaque plug flotte doucement, décalé de ses voisins */}
+              <span className="block animate-float" style={{ animationDelay: `${i * -0.6}s` }}>
               <img
                 src={p.src}
                 alt={`Plug saveur ${p.nom}`}
                 title={p.nom}
                 loading="lazy"
-                className="h-[72px] sm:h-[110px] md:h-[150px] w-auto transition-transform duration-300 group-hover:-translate-y-2"
+                className="h-[72px] sm:h-[110px] md:h-[150px] w-auto transition-[translate,scale] group-hover:-translate-y-3 group-hover:scale-105 duration-500"
               />
+              </span>
             </li>
           ))}
         </ul>
@@ -49,19 +54,23 @@ export default function PlugSection() {
 
       {/* Chiffres clés : bloc de 650 px, colonnes ≈166 / 180 / 300 px */}
       <div className="mt-20 md:mt-28 max-w-[650px] mx-auto grid grid-cols-2 md:grid-cols-[166px_180px_1fr] gap-y-8 items-start">
-        <div>
-          <p className="font-sans font-extrabold text-[44px] leading-none tracking-tight">30</p>
+        <div {...reveal()}>
+          <p className="font-sans font-extrabold text-[44px] leading-none tracking-tight">
+            <Compteur fin={30} />
+          </p>
           <p className="mt-3 text-[11px] leading-snug text-prune/70">
             Saveurs <br /> disponibles
           </p>
         </div>
-        <div>
-          <p className="font-sans font-extrabold text-[44px] leading-none tracking-tight">11</p>
+        <div {...reveal(120)}>
+          <p className="font-sans font-extrabold text-[44px] leading-none tracking-tight">
+            <Compteur fin={11} />
+          </p>
           <p className="mt-3 text-[11px] leading-snug text-prune/70">
             Vertus <br /> médicinales
           </p>
         </div>
-        <p className="col-span-2 md:col-span-1 text-[12.5px] leading-[1.7] text-prune/70 max-w-[300px]">
+        <p {...reveal(240)} className="col-span-2 md:col-span-1 text-[12.5px] leading-[1.7] text-prune/70 max-w-[300px]">
           Laissez-vous tenter par les saveurs des différents plugs et{" "}
           <strong className="text-prune">découvrez un monde de délices</strong> pour chaque envie.
         </p>

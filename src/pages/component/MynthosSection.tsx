@@ -1,17 +1,20 @@
 import mynthos from "../../assets/img/mynthos-logo.webp";
+import { reveal } from "../../lib/reveal";
 
 export default function MynthosSection() {
   return (
     <section className="pt-24 md:pt-40 pb-24 md:pb-40 px-6">
       <div className="max-w-[650px] mx-auto grid md:grid-cols-[300px_1fr] gap-10 md:gap-12 items-center">
+        <div {...reveal()} className="mx-auto">
         <img
           src={mynthos}
           alt="Logo Le jus de Mynthos"
           loading="lazy"
-          className="w-52 md:w-[260px] mx-auto"
+          className="w-52 md:w-[260px] animate-float-lent transition-[rotate,scale] duration-700 hover:rotate-[-4deg] hover:scale-105"
         />
+        </div>
 
-        <div>
+        <div {...reveal(150)}>
           <h2 className="font-medium text-[44px] md:text-[54px]">
             le jus de <br /> mynthos
           </h2>

@@ -1,3 +1,5 @@
+import { reveal } from "../../lib/reveal";
+
 const reseaux = [
   {
     nom: "Instagram",
@@ -50,8 +52,9 @@ export function Coq() {
   return (
     <svg
       aria-hidden="true"
+      {...reveal(200)}
       viewBox="0 0 480 645"
-      className="absolute left-0 bottom-0 w-[300px] md:w-[518px] h-auto pointer-events-none"
+      className="absolute left-0 bottom-0 w-[200px] md:w-[518px] h-auto pointer-events-none"
     >
       <path
         fill="#49272e"
@@ -66,11 +69,11 @@ export function Coq() {
 export default function Footer() {
   return (
     <footer className="relative px-6 pt-40 md:pt-[180px] pb-10">
-      <div className="max-w-[1446px] mx-auto md:pl-0">
+      <div {...reveal()} className="max-w-[1446px] mx-auto">
         <ul className="flex gap-3 text-[#83686b]">
           {reseaux.map((r) => (
             <li key={r.nom}>
-              <a href="#" aria-label={r.nom} className="block hover:text-white transition">
+              <a href="#" aria-label={r.nom} className="block transition-[color,translate] duration-300 hover:text-white hover:-translate-y-0.5">
                 <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor">
                   {r.icone}
                 </svg>

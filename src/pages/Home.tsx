@@ -8,8 +8,11 @@ import MusiqueSection from "./component/MusiqueSection";
 import MynthosSection from "./component/MynthosSection";
 import TestimonialSection from "./component/TestimonialSection";
 import ShopSection from "./component/ShopSection";
+import { useReveal } from "../lib/reveal";
 
 export default function Home() {
+  useReveal();
+
   return (
     <>
       <Navbar />

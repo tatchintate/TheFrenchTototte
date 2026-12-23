@@ -5,6 +5,7 @@ import drapeau from "../../assets/img/tototte-drapeau.webp";
 import profil from "../../assets/img/tototte-profil-detoure.webp";
 import presentoir from "../../assets/img/plugs-presentoir.webp";
 import france from "../../assets/img/france.svg";
+import { reveal } from "../../lib/reveal";
 
 function Texte({ titre, children }: { titre: ReactNode; children: ReactNode }) {
   return (
@@ -16,7 +17,10 @@ function Texte({ titre, children }: { titre: ReactNode; children: ReactNode }) {
 }
 
 const carte =
-  "relative overflow-hidden rounded-xl shadow-[0_12px_40px_rgba(79,48,53,0.07)] min-h-[300px] md:min-h-0";
+  "group relative overflow-hidden rounded-xl shadow-[0_12px_40px_rgba(79,48,53,0.07)] min-h-[300px] md:min-h-0 hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(79,48,53,0.14)]";
+
+// Les images grossissent lentement au survol de leur carte
+const zoom = "transition-[scale] duration-[1400ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.06]";
 
 export default function ProductSection() {
   return (
@@ -24,11 +28,11 @@ export default function ProductSection() {
       {/* Maquette : 3 colonnes (≈383 / 283 / 280 px) et 3 rangées de ≈295 px */}
       <div className="max-w-[980px] mx-auto grid gap-5 md:grid-cols-[1.37fr_1fr_1fr] md:grid-rows-[repeat(3,295px)]">
         {/* Élégante : 1re colonne, 2 rangées */}
-        <article className={`${carte} md:row-span-2 bg-gradient-to-b from-white via-white to-[#efeefc] flex flex-col justify-end p-7 min-h-[520px]`}>
+        <article {...reveal(0)} className={`${carte} md:row-span-2 bg-gradient-to-b from-white via-white to-[#efeefc] flex flex-col justify-end p-7 min-h-[400px] md:min-h-0`}>
           <img
             src={cristal}
             alt="Tototte cristal bleu"
-            className="absolute -left-[22%] top-[6%] w-[118%] max-w-none -rotate-12"
+            className={`absolute -left-[8%] top-[4%] w-[100%] md:-left-[22%] md:top-[6%] md:w-[118%] max-w-none -rotate-12 ${zoom}`}
           />
           <Texte titre="élégante et sophistiquée">
             Design raffiné et ornements exclusifs pour une expérience de suçotage distinguée et élégante.
@@ -36,13 +40,13 @@ export default function ProductSection() {
         </article>
 
         {/* Personnalisable : 2 colonnes */}
-        <article className={`${carte} md:col-span-2 bg-[#e8e8e8] flex items-center`}>
+        <article {...reveal(120)} className={`${carte} md:col-span-2 bg-[#e8e8e8] flex flex-col md:flex-row md:items-center`}>
           <img
             src={gemmes}
             alt="Ornements en pierres précieuses"
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-[46%] max-w-[300px]"
+            className={`relative w-[70%] mt-4 md:mt-0 md:absolute md:left-0 md:top-1/2 md:-translate-y-1/2 md:w-[46%] max-w-[300px] ${zoom}`}
           />
-          <div className="ml-auto w-[52%] pr-7">
+          <div className="px-7 pb-7 md:p-0 md:ml-auto md:w-[52%] md:pr-7">
             <Texte titre="personnalisable">
               Ornements et accessoires premium pour créer une tototte unique qui reflète votre style personnel.
             </Texte>
@@ -50,11 +54,11 @@ export default function ProductSection() {
         </article>
 
         {/* Made in France */}
-        <article className={`${carte} bg-gradient-to-b from-[#e9e2fb] via-[#f6f4fd] to-white flex flex-col justify-end p-7`}>
+        <article {...reveal(240)} className={`${carte} bg-gradient-to-b from-[#e9e2fb] via-[#f6f4fd] to-white flex flex-col justify-end p-7`}>
           <img
             src={drapeau}
             alt="Tototte aux couleurs de la France"
-            className="absolute top-8 left-1/2 -translate-x-1/2 w-[78%]"
+            className={`absolute top-8 left-1/2 -translate-x-1/2 w-[78%] ${zoom}`}
           />
           <Texte titre="made in france">
             Savoir-faire français pour une expérience de suçotage authentique et exceptionnelle.
@@ -62,31 +66,31 @@ export default function ProductSection() {
         </article>
 
         {/* Innovante */}
-        <article className={`${carte} bg-gradient-to-b from-white via-white to-[#ebe2d9] p-7`}>
+        <article {...reveal(320)} className={`${carte} bg-gradient-to-b from-white via-white to-[#ebe2d9] p-7`}>
           <Texte titre="innovante">
             Technologies de pointe offrant une expérience de suçotage révolutionnaire et inégalée.
           </Texte>
           <img
             src={profil}
             alt="Tototte avec son plug rouge"
-            className="absolute -right-6 -bottom-2 w-[92%] max-w-none"
+            className={`absolute -right-6 -bottom-2 w-[92%] max-w-none ${zoom}`}
           />
         </article>
 
         {/* Savoureuse : 2 colonnes */}
-        <article className={`${carte} md:col-span-2 bg-[#f0effd] p-7`}>
+        <article {...reveal(200)} className={`${carte} md:col-span-2 bg-[#f0effd] p-7`}>
           <Texte titre="savoureuse">
             Palette de saveurs exquises pour une expérience de suçotage délicieusement satisfaisante et immersive.
           </Texte>
           <img
             src={presentoir}
             alt="Présentoir des plugs de saveurs"
-            className="absolute right-0 bottom-0 w-[88%] md:w-[64%] max-w-none"
+            className={`absolute right-0 bottom-0 w-[88%] md:w-[64%] max-w-none ${zoom}`}
           />
         </article>
 
         {/* Hébergement */}
-        <article className={`${carte} bg-sable flex flex-col justify-end p-7`}>
+        <article {...reveal(320)} className={`${carte} bg-sable flex flex-col justify-end p-7`}>
           <img src={france} alt="Drapeau français" className="absolute top-7 left-7 h-2.5 w-auto" />
           <Texte titre={<>hébergement <br /> 100% français</>}>
             Notre site web est hébergé en France grâce à notre partenaire o2switch.
