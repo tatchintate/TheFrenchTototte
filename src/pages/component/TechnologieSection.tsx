@@ -21,15 +21,23 @@ export default function TechnologieSection() {
         />
       </div>
 
-      <div className="bg-gradient-to-b from-[#e6dbd3] via-[#f4eee9] to-creme pt-20 md:pt-24 pb-20 px-6">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-medium text-4xl md:text-5xl">
-            technologie <br /> plug’n’tote
+      {/* Bande beige : démarre net sous la tototte puis se fond dans le crème (relevé sur la maquette) */}
+      <div
+        className="pt-20 md:pt-32 pb-24 px-6"
+        style={{
+          background:
+            "linear-gradient(to bottom, #e9e0d9 0%, #ece4dd 12%, #f1ebe5 25%, #f6f2ed 38%, #faf6f3 55%)",
+        }}
+      >
+        {/* Maquette : bloc de ≈650 px, colonnes de ≈300 et ≈330 px */}
+        <div className="max-w-[650px] mx-auto">
+          <h2 className="font-medium text-[42px] md:text-[54px]">
+            technologie <br /> plug’n’tote<sup className="text-[0.3em] align-super ml-0.5">®</sup>
           </h2>
 
-          <div className="mt-8 grid md:grid-cols-2 gap-6 md:gap-12 text-sm text-prune/70 leading-relaxed">
+          <div className="mt-6 grid md:grid-cols-[300px_330px] md:justify-between gap-5 text-[12.5px] text-prune/70 leading-[1.7]">
             <p>
-              La tototte est équipée de la <strong className="text-prune">technologie plug’n’tote</strong>,
+              La tototte est équipée de la <strong className="text-prune">technologie plug’n’tote</strong>{" "}
               permettant de changer de plug à volonté, offrant ainsi un accès à une{" "}
               <strong className="text-prune">gamme infinie de saveurs de suçotage</strong> pour satisfaire
               tous les goûts.
@@ -42,10 +50,10 @@ export default function TechnologieSection() {
 
           <a
             href="#saveurs"
-            className="mt-16 flex flex-col items-center gap-5 text-xs text-prune/70 hover:text-prune transition"
+            className="mt-20 md:mt-[90px] flex flex-col items-center gap-5 text-xs text-prune hover:opacity-70 transition"
           >
             Découvrir les saveurs
-            <span className="block w-px h-40 md:h-[300px] bg-prune/25" />
+            <span className="block w-px h-48 md:h-[420px] bg-prune/40" />
           </a>
         </div>
       </div>

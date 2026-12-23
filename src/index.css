@@ -28,9 +28,10 @@
 @theme {
   --font-title: "Tartuffo", Georgia, serif;
   --font-sans: "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-  --color-prune: #4f3035;
+  --color-prune: #2c1116;
+  --color-prune-hero: #533337;
   --color-prune-fonce: #2e1519;
-  --color-prune-doux: #6e5156;
+  --color-prune-doux: #5b3d42;
   --color-creme: #faf6f3;
   --color-sable: #ebe0d8;
   --color-lavande: #f1effc;

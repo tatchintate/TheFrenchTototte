@@ -23,7 +23,7 @@ export default function HeroSection() {
         <p className="font-title text-sm md:text-base">the french tototte</p>
         <img src={france} alt="Drapeau français" className="h-2.5 w-auto mt-2" />
 
-        <h1 className="mt-4 font-medium text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1 className="mt-4 text-prune-hero font-medium text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
           pour ceux qui osent <br /> être différents
         </h1>
 

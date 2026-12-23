@@ -20,42 +20,51 @@ const plugs = [
 
 export default function PlugSection() {
   return (
-    <section id="saveurs" className="py-20 px-6">
-      <div className="max-w-3xl mx-auto">
-        {/* Rangée de plugs */}
-        <div className="relative">
-          <ul className="relative z-10 flex justify-center gap-1.5 sm:gap-3 md:gap-4">
-            {plugs.map((p) => (
-              <li key={p.nom} className="group">
-                <img
-                  src={p.src}
-                  alt={`Plug saveur ${p.nom}`}
-                  title={p.nom}
-                  loading="lazy"
-                  className="h-16 sm:h-24 md:h-32 w-auto transition-transform duration-300 group-hover:-translate-y-2"
-                />
-              </li>
-            ))}
-          </ul>
-          {/* Ombre portée sous les plugs */}
-          <div className="absolute left-1/2 -translate-x-1/2 -bottom-4 w-[110%] h-10 rounded-[50%] bg-prune/10 blur-xl" />
-        </div>
+    <section id="saveurs" className="pt-28 md:pt-36 pb-28 md:pb-80 px-6 overflow-hidden">
+      {/* Rangée de plugs (maquette : ≈690 px de large, plugs de 150 px de haut) */}
+      <div className="relative max-w-[700px] mx-auto">
+        {/* Ombre portée : ellipse ≈1300 × 110 px sous la rangée */}
+        <div
+          aria-hidden="true"
+          className="absolute left-1/2 -translate-x-1/2 bottom-[-50px] w-[160%] md:w-[1300px] h-[110px] pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(205,186,168,0.85) 0%, rgba(222,207,195,0.6) 30%, rgba(240,233,226,0.35) 55%, rgba(250,246,243,0) 72%)",
+          }}
+        />
+        <ul className="relative flex justify-center gap-1.5 sm:gap-3 md:gap-4">
+          {plugs.map((p) => (
+            <li key={p.nom} className="group">
+              <img
+                src={p.src}
+                alt={`Plug saveur ${p.nom}`}
+                title={p.nom}
+                loading="lazy"
+                className="h-[72px] sm:h-[110px] md:h-[150px] w-auto transition-transform duration-300 group-hover:-translate-y-2"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
 
-        {/* Chiffres clés */}
-        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 items-start">
-          <div>
-            <p className="font-sans font-bold text-4xl">30</p>
-            <p className="mt-2 text-xs text-prune/70">Saveurs <br /> disponibles</p>
-          </div>
-          <div>
-            <p className="font-sans font-bold text-4xl">11</p>
-            <p className="mt-2 text-xs text-prune/70">Vertus <br /> médicinales</p>
-          </div>
-          <p className="col-span-2 text-xs md:text-sm text-prune/70 leading-relaxed">
-            Laissez-vous tenter par les saveurs des différents plugs et{" "}
-            <strong className="text-prune">découvrez un monde de délices</strong> pour chaque envie.
+      {/* Chiffres clés : bloc de 650 px, colonnes ≈166 / 180 / 300 px */}
+      <div className="mt-20 md:mt-28 max-w-[650px] mx-auto grid grid-cols-2 md:grid-cols-[166px_180px_1fr] gap-y-8 items-start">
+        <div>
+          <p className="font-sans font-extrabold text-[44px] leading-none tracking-tight">30</p>
+          <p className="mt-3 text-[11px] leading-snug text-prune/70">
+            Saveurs <br /> disponibles
           </p>
         </div>
+        <div>
+          <p className="font-sans font-extrabold text-[44px] leading-none tracking-tight">11</p>
+          <p className="mt-3 text-[11px] leading-snug text-prune/70">
+            Vertus <br /> médicinales
+          </p>
+        </div>
+        <p className="col-span-2 md:col-span-1 text-[12.5px] leading-[1.7] text-prune/70 max-w-[300px]">
+          Laissez-vous tenter par les saveurs des différents plugs et{" "}
+          <strong className="text-prune">découvrez un monde de délices</strong> pour chaque envie.
+        </p>
       </div>
     </section>
   );
