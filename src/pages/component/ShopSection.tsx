@@ -2,6 +2,7 @@ import { useState } from "react";
 import sceneFace from "../../assets/img/tototte-scene-face.webp";
 import scenePlug from "../../assets/img/tototte-scene-plug.webp";
 import profil from "../../assets/img/tototte-profil-plug.webp";
+import Footer, { Coq } from "./Footer";
 
 const PRIX_TOTOTTE = 99;
 
@@ -58,11 +59,11 @@ function Pastilles({
 }) {
   return (
     <fieldset>
-      <legend className="font-title font-bold text-2xl">{titre}</legend>
-      <p className="mt-1 text-xs text-prune/60">
+      <legend className="font-title font-medium text-[30px] leading-none">{titre}</legend>
+      <p className="mt-2 text-[11px] text-prune/60">
         {sousTitre} : <span className="text-prune">{choix}</span>
       </p>
-      <div className="mt-4 flex gap-3">
+      <div className="mt-5 flex gap-2.5">
         {options.map((o) => (
           <button
             key={o.nom}
@@ -71,7 +72,7 @@ function Pastilles({
             aria-label={o.nom}
             aria-pressed={choix === o.nom}
             title={o.nom}
-            className={`w-8 h-8 rounded-full border border-prune/10 transition ring-offset-2 ring-offset-lavande ${
+            className={`w-9 h-9 rounded-full border border-prune/10 transition ring-offset-2 ring-offset-lavande ${
               choix === o.nom ? "ring-2 ring-prune" : "hover:scale-110"
             }`}
             style={{ background: o.couleur }}
@@ -101,57 +102,57 @@ export default function ShopSection() {
 
   return (
     <>
-      {/* 9. Personnalisation */}
-      <section id="personnaliser" className="bg-lavande py-24 px-6">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-[3fr_2fr] gap-12">
+      {/* 9. Personnalisation — maquette : bloc ≈1446 px, carrousel ≈961 × 540 px, colonne de 395 px */}
+      <section id="personnaliser" className="bg-[#f0effd] px-6 pt-24 md:pt-[280px] pb-24 md:pb-[185px]">
+        <div className="max-w-[1446px] mx-auto grid md:grid-cols-[1fr_395px] gap-12 md:gap-[90px]">
           {/* Carrousel */}
-          <div className="md:sticky md:top-8 self-start">
-            <div className="relative rounded-lg overflow-hidden bg-[#e9e9e9] aspect-[16/10]">
+          <div className="md:sticky md:top-10 self-start">
+            <div className="relative rounded-md overflow-hidden bg-[#d4d4d4] aspect-[961/540]">
               <img
                 key={photo}
                 src={photos[photo].src}
                 alt={photos[photo].alt}
                 className="w-full h-full object-cover"
               />
-              <button
-                type="button"
-                onClick={() => setPhoto((photo - 1 + photos.length) % photos.length)}
-                aria-label="Photo précédente"
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-sm"
-              >
-                ‹
-              </button>
+              {photo > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setPhoto(photo - 1)}
+                  aria-label="Photo précédente"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-prune text-sm shadow-sm"
+                >
+                  ‹
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setPhoto((photo + 1) % photos.length)}
                 aria-label="Photo suivante"
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-sm"
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-prune text-sm shadow-sm"
               >
                 ›
               </button>
-              <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1.5">
+              <div className="absolute bottom-4 inset-x-0 flex justify-center gap-1.5">
                 {photos.map((p, i) => (
                   <button
                     key={p.alt}
                     type="button"
                     onClick={() => setPhoto(i)}
                     aria-label={`Voir la photo ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all ${
-                      i === photo ? "w-4 bg-prune" : "w-1.5 bg-prune/30"
-                    }`}
+                    className={`h-1.5 w-1.5 rounded-full transition ${i === photo ? "bg-prune" : "bg-prune/25"}`}
                   />
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Options */}
-          <div className="flex flex-col gap-12">
+          {/* Options : ≈125 px entre les groupes, comme sur la maquette */}
+          <div className="flex flex-col gap-16 md:gap-[125px]">
             <div>
-              <h2 className="text-4xl md:text-5xl">
+              <h2 className="font-medium text-[44px] md:text-[52px]">
                 personnalisez <br /> votre tototte
               </h2>
-              <p className="mt-4 text-xs text-prune/60 leading-relaxed">
+              <p className="mt-4 text-[11px] text-prune/60 leading-relaxed">
                 Vous allez créer la tototte idéale pour vous. <br />À chacun son expérience, à chacun sa
                 tototte.
               </p>
@@ -174,14 +175,14 @@ export default function ShopSection() {
             />
 
             <fieldset>
-              <legend className="font-title font-bold text-2xl">pack saveur</legend>
-              <p className="mt-1 text-xs text-prune/60">Choisissez votre pack de saveurs</p>
-              <div className="mt-4 flex flex-col gap-2">
+              <legend className="font-title font-medium text-[30px] leading-none">pack saveur</legend>
+              <p className="mt-2 text-[11px] text-prune/60">Choisissez votre pack de saveurs</p>
+              <div className="mt-5 flex flex-col gap-1">
                 {packs.map((p) => (
                   <label
                     key={p.id}
-                    className={`flex items-center justify-between gap-4 px-4 py-3 rounded border cursor-pointer transition ${
-                      packId === p.id ? "border-prune bg-white" : "border-transparent hover:border-prune/30"
+                    className={`flex items-center justify-between gap-4 px-6 h-[75px] rounded-sm border cursor-pointer transition ${
+                      packId === p.id ? "border-prune/60 bg-white/40" : "border-transparent hover:border-prune/20"
                     }`}
                   >
                     <input
@@ -193,10 +194,10 @@ export default function ShopSection() {
                       className="sr-only"
                     />
                     <span>
-                      <span className="block text-sm font-bold">{p.nom}</span>
-                      <span className="block text-xs text-prune/60">{p.detail}</span>
+                      <span className="block text-[13px] font-extrabold">{p.nom}</span>
+                      <span className="block text-[11px] text-prune/60">{p.detail}</span>
                     </span>
-                    <span className="text-xs whitespace-nowrap">
+                    <span className="text-[11px] whitespace-nowrap">
                       {p.ancienPrix && (
                         <span className="line-through text-prune/40 mr-2">{euros(p.ancienPrix)}</span>
                       )}
@@ -210,78 +211,84 @@ export default function ShopSection() {
         </div>
       </section>
 
-      {/* 10. Panier */}
-      <section id="panier" className="bg-prune-fonce text-white px-6 pt-24 pb-12">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-[3fr_2fr] gap-12">
-          <div className="hidden md:block" />
-          <div>
-            <h2 className="text-3xl md:text-4xl">votre panier est prêt</h2>
-            <p className="mt-2 text-xs text-white/50">Récapitulatif de votre commande</p>
+      {/* 10. Panier + footer : un seul fond, le coq chevauche les deux */}
+      <div className="relative bg-[#32131a] text-white overflow-hidden">
+        <Coq />
 
-            <dl className="mt-8 text-xs space-y-4">
-              <div className="flex justify-between gap-4">
-                <dt>
-                  1 x thefrenchtototte
-                  <span className="block text-white/50 mt-1">+ Finition {finition.toLowerCase()}</span>
-                  <span className="block text-white/50">+ Ornement {ornement.toLowerCase()}</span>
-                </dt>
-                <dd>{euros(PRIX_TOTOTTE)}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt>1 x {pack.nom}</dt>
-                <dd>{pack.prix === 0 ? "Offert" : euros(pack.prix)}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt>Livraison</dt>
-                <dd>Offerte</dd>
-              </div>
-              <div className="flex justify-between gap-4 pt-4 border-t border-white/10 text-sm font-bold">
-                <dt>Prix</dt>
-                <dd>{euros(total)}</dd>
-              </div>
-            </dl>
+        <section id="panier" className="relative px-6 pt-20">
+          <div className="max-w-[1446px] mx-auto grid md:grid-cols-[1fr_395px] gap-12 md:gap-[90px]">
+            <div className="hidden md:block" />
+            <div>
+              <h2 className="font-medium text-[34px] md:text-[40px]">votre panier est prêt</h2>
+              <p className="mt-2 text-[11px] text-white/40">Récapitulatif de votre commande</p>
 
-            <div className="mt-10 space-y-4 text-xs">
-              <label className="flex items-center justify-between gap-4">
-                <span>{retrait ? "Retrait en magasin" : "Mode de réception"}</span>
-                <select
-                  value={magasin}
-                  onChange={(e) => changer(setMagasin)(e.target.value)}
-                  className="bg-transparent text-right cursor-pointer focus:outline-none"
-                >
-                  {magasins.map((m) => (
-                    <option key={m} value={m} className="text-prune">
-                      {m}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="flex justify-between gap-4">
-                <span>Commandez avant 17h</span>
-                <span className="text-white/70">
-                  {retrait ? "Disponible le" : "Livré le"} {dateLivraison()}
-                </span>
+              <dl className="mt-8 text-[11px] space-y-3">
+                <div className="flex justify-between gap-4">
+                  <dt>
+                    1 x thefrenchtototte
+                    <span className="block text-white/60 mt-0.5 pl-2">+ Finition {finition.toLowerCase()}</span>
+                    <span className="block text-white/60 pl-2">+ Ornement {ornement.toLowerCase()}</span>
+                  </dt>
+                  <dd>{euros(PRIX_TOTOTTE)}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt>1 x {pack.nom}</dt>
+                  <dd>{pack.prix === 0 ? "Offert" : euros(pack.prix)}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt>Livraison</dt>
+                  <dd>Offerte</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt>Prix</dt>
+                  <dd>{euros(total)}</dd>
+                </div>
+              </dl>
+
+              <div className="mt-8 space-y-3 text-[11px]">
+                <label className="flex items-center justify-between gap-4">
+                  <span>{retrait ? "Retrait en magasin" : "Mode de réception"}</span>
+                  <select
+                    value={magasin}
+                    onChange={(e) => changer(setMagasin)(e.target.value)}
+                    className="bg-transparent text-right cursor-pointer focus:outline-none"
+                  >
+                    {magasins.map((m) => (
+                      <option key={m} value={m} className="text-prune">
+                        {m}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="flex justify-between gap-4">
+                  <span>Commandez avant 17h</span>
+                  <span className="text-white/70">
+                    {retrait ? "Disponible le" : "Livré le"} {dateLivraison()}
+                  </span>
+                </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setAjoute(true)}
+                className={`mt-6 w-full h-9 rounded-sm text-[11px] transition ${
+                  ajoute ? "bg-white text-prune" : "bg-[#6b4d53] hover:bg-white hover:text-prune"
+                }`}
+              >
+                {ajoute ? "Ajouté au panier ✓" : "Ajouter au panier"}
+              </button>
+
+              <p className="mt-4 text-[9px] leading-relaxed text-white/35">
+                Les prix sont indiqués TTC. Livraison offerte en France métropolitaine. Retour gratuit sous 30
+                jours. La tototte est un produit d’agrément : ne pas laisser à la portée des enfants de moins
+                de 3 ans. Les plugs de saveur sont à usage individuel et se conservent à l’abri de la chaleur.
+              </p>
             </div>
-
-            <button
-              type="button"
-              onClick={() => setAjoute(true)}
-              className={`mt-8 w-full py-3 rounded text-sm transition ${
-                ajoute ? "bg-white text-prune" : "bg-prune-doux hover:bg-white hover:text-prune"
-              }`}
-            >
-              {ajoute ? "Ajouté au panier ✓" : "Ajouter au panier"}
-            </button>
-
-            <p className="mt-6 text-[10px] leading-relaxed text-white/40">
-              Les prix sont indiqués TTC. Livraison offerte en France métropolitaine. Retour gratuit sous 30
-              jours. La tototte est un produit d’agrément : ne pas laisser à la portée des enfants de moins
-              de 3 ans. Les plugs de saveur sont à usage individuel et se conservent à l’abri de la chaleur.
-            </p>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <Footer />
+      </div>
     </>
   );
 }

@@ -2,39 +2,45 @@ import telephone from "../../assets/img/telephone-musique.mp4";
 
 export default function MusiqueSection() {
   return (
-    <section className="bg-gradient-to-b from-creme via-[#efe6df] to-creme py-24 px-6">
-      <div className="max-w-3xl mx-auto">
-        <div className="rounded-lg border border-prune/30 overflow-hidden bg-white max-w-xl mx-auto">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="none"
-            src={telephone}
-            className="w-full h-auto block"
-            aria-label="Animation : la tototte connectée à un téléphone qui joue de la musique"
-          />
-        </div>
+    <section
+      className="px-6 pt-28 md:pt-[140px] pb-40 md:pb-72"
+      style={{
+        // Maquette : crème → #eae0d7 (plateau) → crème
+        background:
+          "linear-gradient(to bottom, #faf6f3 0%, #f2ebe4 14%, #eae0d7 28%, #ebe1d8 58%, #f1e9e2 72%, #faf6f3 100%)",
+      }}
+    >
+      {/* Cadre ≈736 × 383 px, bordure fine, sans fond : le beige passe au travers */}
+      <div className="max-w-[736px] mx-auto rounded border border-[#bcaea8] overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="none"
+          src={telephone}
+          className="w-full aspect-[736/383] object-cover block mix-blend-multiply"
+          aria-label="Animation : la tototte connectée en Bluetooth à un téléphone qui joue de la musique"
+        />
+      </div>
 
-        <div className="mt-14 grid md:grid-cols-2 gap-8 md:gap-16">
-          <h2 className="text-4xl md:text-5xl">
-            suçotez <br /> vos titres <br /> préférés
-          </h2>
+      <div className="mt-16 md:mt-[70px] max-w-[650px] mx-auto grid md:grid-cols-[347px_1fr] gap-8">
+        <h2 className="font-medium text-[44px] md:text-[56px]">
+          suçotez <br /> vos titres <br /> préférés
+        </h2>
 
-          <div>
-            <span className="inline-flex items-center gap-2 border border-prune/40 rounded px-3 py-1.5 text-xs">
-              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor" aria-hidden="true">
-                <path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.36 0 .7.08 1 .21V5.5l11-2v12a2.5 2.5 0 1 1-2.5-2.5c.36 0 .7.08 1 .21V7.3l-8 1.45v9.75Z" />
-              </svg>
-              Compatible Spotify Connect
-            </span>
-            <p className="mt-6 text-xs md:text-sm text-prune/70 leading-relaxed max-w-xs">
-              En connectant votre tototte à votre smartphone par la technologie Bluetooth,{" "}
-              <strong className="text-prune">dégustez vos morceaux</strong> et vos vidéos préférées
-              directement dans votre bouche.
-            </p>
-          </div>
+        <div>
+          <span className="inline-flex items-center gap-2 border border-prune/40 rounded px-3 py-1.5 text-[11px] text-[#5f3d42]">
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor" aria-hidden="true">
+              <path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.36 0 .7.08 1 .21V5.5l11-2v12a2.5 2.5 0 1 1-2.5-2.5c.36 0 .7.08 1 .21V7.3l-8 1.45v9.75Z" />
+            </svg>
+            Compatible Spotify Connect
+          </span>
+          <p className="mt-6 text-[12.5px] leading-[1.7] text-prune/70 max-w-[270px]">
+            En connectant votre tototte à votre smartphone par la technologie Bluetooth,{" "}
+            <strong className="text-prune">dégustez vos morceaux</strong> et vos vidéos préférées
+            directement dans votre bouche.
+          </p>
         </div>
       </div>
     </section>

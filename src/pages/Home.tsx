@@ -8,7 +8,6 @@ import MusiqueSection from "./component/MusiqueSection";
 import MynthosSection from "./component/MynthosSection";
 import TestimonialSection from "./component/TestimonialSection";
 import ShopSection from "./component/ShopSection";
-import Footer from "./component/Footer";
 
 export default function Home() {
   return (
@@ -25,7 +24,6 @@ export default function Home() {
         <TestimonialSection />
         <ShopSection />
       </main>
-      <Footer />
     </>
   );
 }

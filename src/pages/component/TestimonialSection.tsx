@@ -29,14 +29,14 @@ const temoignages = [
 
 export default function TestimonialSection() {
   return (
-    <section id="temoignages" className="bg-gradient-to-b from-[#faf6f3] to-[#f1effc] py-24 px-6 md:px-24 lg:px-0">
+    <section id="temoignages" className="bg-gradient-to-b from-creme via-[#f4f1f9] to-[#f0effd] pt-24 md:pt-40 px-6">
       <div className="max-w-5xl mx-auto">
         {/* Titre */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#30171B] leading-tight">
+          <h2 className="font-medium text-[42px] md:text-[50px]">
             ils ont suçoté, <br /> ils ont adoré
           </h2>
-          <p className="mt-4 text-sm text-neutral-600 max-w-md mx-auto">
+          <p className="mt-5 text-[12px] leading-[1.6] text-prune/70 max-w-[390px] mx-auto">
             Nos tototes sont utilisées par les plus grands de ce monde, et
             vous voulez notre avis ? Ce n'est pas un hasard.
           </p>
@@ -56,12 +56,12 @@ export default function TestimonialSection() {
                 className="w-full aspect-square object-cover"
               />
               <div className="p-6 flex flex-col gap-4 flex-grow">
-                <blockquote className="text-sm text-neutral-700 leading-relaxed flex-grow">
+                <blockquote className="text-[12.5px] text-prune/75 leading-[1.7] flex-grow">
                   « {t.texte} »
                 </blockquote>
                 <figcaption>
-                  <p className="font-bold text-[#30171B]">{t.nom}</p>
-                  <p className="text-xs text-neutral-500">{t.role}</p>
+                  <p className="font-bold text-[13px]">{t.nom}</p>
+                  <p className="text-[11px] text-prune/60">{t.role}</p>
                 </figcaption>
               </div>
             </figure>
