@@ -10,6 +10,14 @@
 
 @font-face {
   font-family: "Tartuffo";
+  src: url("./assets/fonts/Tartuffo_Trial-Medium-BF643371daee2ec.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tartuffo";
   src: url("./assets/fonts/Tartuffo_Trial-Bold-BF643371dae156a.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
@@ -20,9 +28,9 @@
 @theme {
   --font-title: "Tartuffo", Georgia, serif;
   --font-sans: "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-  --color-prune: #30171b;
-  --color-prune-fonce: #2a1216;
-  --color-prune-doux: #5b3d42;
+  --color-prune: #4f3035;
+  --color-prune-fonce: #2e1519;
+  --color-prune-doux: #6e5156;
   --color-creme: #faf6f3;
   --color-sable: #ebe0d8;
   --color-lavande: #f1effc;
