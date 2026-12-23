@@ -1,4 +1,3 @@
-// import heriImage from "../../assets/img/heroVideo.svg";
 import heriVideo from "../../assets/img/heriVideo.mp4";
 import franceLogo from "../../assets/img/france.svg";
 
@@ -15,15 +14,15 @@ export default function HeroSection() {
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
         >
           <source src={heriVideo} type="video/mp4" />
-          Your browser does not support the video tag.
+          Votre navigateur ne supporte pas la vidéo.
         </video>
 
         {/* Bloc central */}
-        <div className="relative flex flex-col items-center text-center px-4 space-y-4 fontTartuffo pt-[54vh] md:pt-[58vh] lg:pt-[63vh]">
+        <div className="relative flex flex-col items-center text-center px-4 space-y-4 pt-[54vh] md:pt-[58vh] lg:pt-[63vh]">
           {/* Texte haut */}
-          <h2 className="text-base md:text-xl font-light text-neutral-800">
+          <p className="text-base md:text-xl font-light text-neutral-800">
             the french tototte
-          </h2>
+          </p>
 
           {/* Drapeau */}
           <div>

@@ -1,13 +1,13 @@
-import pods from "../../assets/img/Pods.svg";
+import pods from "../../assets/img/pods.svg";
 import flou from "../../assets/img/flou.svg";
 
-export default function () {
+export default function PlugSection() {
   return (
     <section className="relative  bg-[#faf6f3] z-10">
       <div className="absolute top-[43%] left-1/2 transform -translate-x-1/2 z-0">
         <img src={flou} alt="" />
       </div>
-      <div className="px-120 relative z-10">
+      <div className="px-6 md:px-24 lg:px-120 relative z-10">
         <div className=" w-full max-w-5xl mb-8">
           <img
             src={pods}
@@ -17,7 +17,7 @@ export default function () {
         </div>
 
         {/* Texte */}
-        <div className="mt-25 grid grid-cols-4 gap-6 items-start px-12">
+        <div className="mt-25 grid grid-cols-2 md:grid-cols-4 gap-6 items-start px-0 md:px-12">
           <div className="col-span-1 space-y-4">
             <h2 className="text-3xl md:text-4xl font-bold text-neutral-800">
               30
@@ -29,7 +29,7 @@ export default function () {
             <h3 className="text-xl md:text-4xl font-bold text-neutral-700">
               11
             </h3>
-            <p className=" md:text-lg"> Vertus médicinales </p>
+            <p className=" md:text-lg"> Vertus médicinales </p>
           </div>
 
           <div className="col-span-2 ">
