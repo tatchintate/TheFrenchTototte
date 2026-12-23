@@ -1,56 +1,38 @@
-import heriVideo from "../../assets/img/heriVideo.mp4";
-import franceLogo from "../../assets/img/france.svg";
+import heroVideo from "../../assets/img/hero.mp4";
+import france from "../../assets/img/france.svg";
 
 export default function HeroSection() {
   return (
-    <section>
-      <div className="relative min-h-screen bg-cover bg-center flex items-center justify-center text-white">
-        {/* Vidéo en background */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute top-0 left-0 w-full h-full object-cover z-0"
+    <section className="relative h-screen min-h-[640px] overflow-hidden">
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover"
+        src={heroVideo}
+      />
+
+      {/* Fondu vers la couleur crème du reste de la page */}
+      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-b from-transparent via-creme/80 to-creme" />
+
+      <div className="relative z-10 h-full flex flex-col items-center justify-end text-center px-4 pb-8">
+        <p className="font-title text-sm md:text-base">the french tototte</p>
+        <img src={france} alt="Drapeau français" className="h-2.5 w-auto mt-2" />
+
+        <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl">
+          pour ceux qui osent <br /> être différents
+        </h1>
+
+        <a
+          href="#produit"
+          className="mt-10 flex flex-col items-center gap-4 text-xs text-prune/70 hover:text-prune transition"
         >
-          <source src={heriVideo} type="video/mp4" />
-          Votre navigateur ne supporte pas la vidéo.
-        </video>
-
-        {/* Bloc central */}
-        <div className="relative flex flex-col items-center text-center px-4 space-y-4 pt-[54vh] md:pt-[58vh] lg:pt-[63vh]">
-          {/* Texte haut */}
-          <p className="text-base md:text-xl font-light text-neutral-800">
-            the french tototte
-          </p>
-
-          {/* Drapeau */}
-          <div>
-            <img src={franceLogo} alt="France" className="h-3 w-auto" />
-          </div>
-
-          {/* Texte principal */}
-          <h1 className="text-xl md:text-5xl lg:text-4xl font-bold text-neutral-900 leading-snug">
-            pour ceux qui osent <br /> être différents
-          </h1>
-
-          {/* Lien découvrir */}
-          <a
-            href="#"
-            className="text-neutral-800 text-sm underline-none hover:text-blue-500 transition mt-4"
-          >
-            découvrir
-          </a>
-        </div>
+          découvrir
+          <span className="block w-px h-20 md:h-28 bg-prune/30" />
+        </a>
       </div>
-      <div className="absolute top-190 left-0 w-full h-[220px] z-10 pointer-events-none">
-        {/* Dégradé transparent vers blanc */}
-        <div className="w-full h-full bg-gradient-to-b from-transparent via-[#faf6f3]/60 to-[#faf6f3]"></div>
-
-        {/* Halo lumineux subtil */}
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[600px] h-[200px] rounded-full bg-white/40 blur-3xl opacity-30"></div>
-      </div>
-      <div className="relative h-[200px] bg-[#faf6f3]"></div>
     </section>
   );
 }

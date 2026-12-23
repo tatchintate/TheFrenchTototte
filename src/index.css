@@ -1,73 +1,50 @@
 @import "tailwindcss";
-/* 
-body {
-  overflow: hidden;
-} */
 
 @font-face {
-  font-family: 'Tartuffo';
-  src: url('./assets/fonts/Tartuffo_Trial-Regular-BF643371db1355b.otf') format('opentype');
+  font-family: "Tartuffo";
+  src: url("./assets/fonts/Tartuffo_Trial-Regular-BF643371db1355b.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-  font-family: 'Tartuffo';
-  src: url('./assets/fonts/Tartuffo_Trial-Bold-BF643371dae156a.otf') format('opentype');
+  font-family: "Tartuffo";
+  src: url("./assets/fonts/Tartuffo_Trial-Bold-BF643371dae156a.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
 }
 
-body {
-  font-family: 'Tartuffo', serif;
+/* Couleurs et polices de la marque : utilisables via bg-creme, text-prune, font-title… */
+@theme {
+  --font-title: "Tartuffo", Georgia, serif;
+  --font-sans: "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --color-prune: #30171b;
+  --color-prune-fonce: #2a1216;
+  --color-prune-doux: #5b3d42;
+  --color-creme: #faf6f3;
+  --color-sable: #ebe0d8;
+  --color-lavande: #f1effc;
 }
 
-.bg-lines {
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(0, 0, 0, 0.05) 0px,
-    rgba(0, 0, 0, 0.05) 1px,
-    transparent 2px,
-    transparent 200px
-  );
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-creme);
+    color: var(--color-prune);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    line-height: 1.05;
+  }
 }
-
-.bg-lines::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(250, 246, 243, 1), rgba(250, 246, 243, 0.7), rgba(250, 246, 243, 1));
-  pointer-events: none;
-}
-
-.bg-card-gradient {
-  background-image: linear-gradient(
-    to bottom,
-    #ffffff 0%,
-    #ffffff 40%,
-    #eaf4f9 60%,
-    #cce4f0 100%
-  );
-}
-
-.bg-innovante-gradient {
-  background: linear-gradient(
-    to top,
-    #fbe3e3 0%,
-    #e3f0f9 40%,
-    #ffffff 80%
-  );
-}
-
-.bg-card-gris{
-   background-image: linear-gradient(
-    to bottom,
-    #dfd2ca 0%,
-    #e7dcd6 15%,
-    #f9f5f1 60%,
-    #faf6f3 100%
-  );
-}
-
-
-

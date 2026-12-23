@@ -1,47 +1,60 @@
-import pods from "../../assets/img/pods.svg";
-import flou from "../../assets/img/flou.svg";
+import rouge from "../../assets/img/plug-rouge.webp";
+import vert from "../../assets/img/plug-vert.webp";
+import rose from "../../assets/img/plug-rose.webp";
+import camouflage from "../../assets/img/plug-camouflage.webp";
+import bacon from "../../assets/img/plug-bacon.webp";
+import tricolore from "../../assets/img/plug-tricolore.webp";
+import moustache from "../../assets/img/plug-moustache.webp";
+import raisin from "../../assets/img/plug-raisin.webp";
+
+const plugs = [
+  { src: rouge, nom: "Fraise" },
+  { src: vert, nom: "Pomme verte" },
+  { src: rose, nom: "Barbe à papa" },
+  { src: camouflage, nom: "Camouflage" },
+  { src: bacon, nom: "Bacon" },
+  { src: tricolore, nom: "Tricolore" },
+  { src: moustache, nom: "Jus de Mynthos" },
+  { src: raisin, nom: "Raisin" },
+];
 
 export default function PlugSection() {
   return (
-    <section className="relative  bg-[#faf6f3] z-10">
-      <div className="absolute top-[43%] left-1/2 transform -translate-x-1/2 z-0">
-        <img src={flou} alt="" />
-      </div>
-      <div className="px-6 md:px-24 lg:px-120 relative z-10">
-        <div className=" w-full max-w-5xl mb-8">
-          <img
-            src={pods}
-            alt="Leg Covers Display"
-            className="w-full h-auto object-contain"
-          />
+    <section id="saveurs" className="py-20 px-6">
+      <div className="max-w-3xl mx-auto">
+        {/* Rangée de plugs */}
+        <div className="relative">
+          <ul className="relative z-10 flex justify-center gap-1.5 sm:gap-3 md:gap-4">
+            {plugs.map((p) => (
+              <li key={p.nom} className="group">
+                <img
+                  src={p.src}
+                  alt={`Plug saveur ${p.nom}`}
+                  title={p.nom}
+                  loading="lazy"
+                  className="h-16 sm:h-24 md:h-32 w-auto transition-transform duration-300 group-hover:-translate-y-2"
+                />
+              </li>
+            ))}
+          </ul>
+          {/* Ombre portée sous les plugs */}
+          <div className="absolute left-1/2 -translate-x-1/2 -bottom-4 w-[110%] h-10 rounded-[50%] bg-prune/10 blur-xl" />
         </div>
 
-        {/* Texte */}
-        <div className="mt-25 grid grid-cols-2 md:grid-cols-4 gap-6 items-start px-0 md:px-12">
-          <div className="col-span-1 space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-800">
-              30
-            </h2>
-            <p className=" md:text-lg"> Saveurs disponibles</p>
+        {/* Chiffres clés */}
+        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 items-start">
+          <div>
+            <p className="font-sans font-bold text-4xl">30</p>
+            <p className="mt-2 text-xs text-prune/70">Saveurs <br /> disponibles</p>
           </div>
-
-          <div className="col-span-1 space-y-4">
-            <h3 className="text-xl md:text-4xl font-bold text-neutral-700">
-              11
-            </h3>
-            <p className=" md:text-lg"> Vertus médicinales </p>
+          <div>
+            <p className="font-sans font-bold text-4xl">11</p>
+            <p className="mt-2 text-xs text-prune/70">Vertus <br /> médicinales</p>
           </div>
-
-          <div className="col-span-2 ">
-            <p className="text-sm md:text-lg text-neutral-600 italic max-w-xl ">
-              Laissez-vous tenter par les saveurs des différents plugs et
-              <span className="font-bold text-neutral-800">
-                {" "}
-                découvrez un monde de délices
-              </span>{" "}
-              pour chaque envie.
-            </p>
-          </div>
+          <p className="col-span-2 text-xs md:text-sm text-prune/70 leading-relaxed">
+            Laissez-vous tenter par les saveurs des différents plugs et{" "}
+            <strong className="text-prune">découvrez un monde de délices</strong> pour chaque envie.
+          </p>
         </div>
       </div>
     </section>
