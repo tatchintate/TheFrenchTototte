@@ -2,15 +2,19 @@ import { useState } from "react";
 import sceneFace from "../../assets/img/tototte-scene-face.webp";
 import scenePlug from "../../assets/img/tototte-scene-plug.webp";
 import profil from "../../assets/img/tototte-profil-plug.webp";
+import sceneFaceMobile from "../../assets/img/tototte-scene-face-mobile.webp";
+import scenePlugMobile from "../../assets/img/tototte-scene-plug-mobile.webp";
+import profilMobile from "../../assets/img/tototte-profil-plug-mobile.webp";
+import { Img } from "./Media";
 import Footer, { Coq } from "./Footer";
 import { reveal } from "../../lib/reveal";
 
 const PRIX_TOTOTTE = 99;
 
 const photos = [
-  { src: sceneFace, alt: "Tototte vue de face" },
-  { src: scenePlug, alt: "Tototte avec son plug" },
-  { src: profil, alt: "Tototte de profil" },
+  { src: sceneFace, mobile: sceneFaceMobile, alt: "Tototte vue de face" },
+  { src: scenePlug, mobile: scenePlugMobile, alt: "Tototte avec son plug" },
+  { src: profil, mobile: profilMobile, alt: "Tototte de profil" },
 ];
 
 const finitions = [
@@ -109,8 +113,9 @@ export default function ShopSection() {
           {/* Carrousel */}
           <div {...reveal()} className="lg:sticky lg:top-24 self-start">
             <div className="relative rounded-md overflow-hidden bg-[#d4d4d4] aspect-[961/540]">
-              <img
+              <Img
                 key={photo}
+                mobile={photos[photo].mobile}
                 src={photos[photo].src}
                 alt={photos[photo].alt}
                 className="w-full h-full object-cover animate-fondu"

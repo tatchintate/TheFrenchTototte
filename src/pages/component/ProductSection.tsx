@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import cristal from "../../assets/img/tototte-cristal-trois-quarts.webp";
+import cristalMobile from "../../assets/img/tototte-cristal-trois-quarts-mobile.webp";
 import gemmes from "../../assets/img/gemmes.webp";
 import drapeau from "../../assets/img/tototte-drapeau.webp";
+import drapeauMobile from "../../assets/img/tototte-drapeau-mobile.webp";
 import profil from "../../assets/img/tototte-profil-detoure.webp";
+import profilMobile from "../../assets/img/tototte-profil-detoure-mobile.webp";
 import presentoir from "../../assets/img/plugs-presentoir.webp";
+import presentoirMobile from "../../assets/img/plugs-presentoir-mobile.webp";
 import france from "../../assets/img/france.svg";
 import { reveal } from "../../lib/reveal";
+import { Img } from "./Media";
 
 function Texte({ titre, children }: { titre: ReactNode; children: ReactNode }) {
   return (
@@ -29,7 +34,8 @@ export default function ProductSection() {
       <div className="max-w-[980px] mx-auto grid gap-5 md:grid-cols-[1.37fr_1fr_1fr] md:grid-rows-[repeat(3,295px)]">
         {/* Élégante : 1re colonne, 2 rangées */}
         <article {...reveal(0)} className={`${carte} md:row-span-2 bg-gradient-to-b from-white via-white to-[#efeefc] flex flex-col justify-end p-7 min-h-[400px] md:min-h-0`}>
-          <img
+          <Img
+            mobile={cristalMobile}
             src={cristal}
             alt="Tototte cristal bleu"
             className={`absolute -left-[8%] top-[4%] w-[100%] md:-left-[22%] md:top-[6%] md:w-[118%] max-w-none -rotate-12 ${zoom}`}
@@ -55,7 +61,8 @@ export default function ProductSection() {
 
         {/* Made in France */}
         <article {...reveal(240)} className={`${carte} bg-gradient-to-b from-[#e9e2fb] via-[#f6f4fd] to-white flex flex-col justify-end p-7`}>
-          <img
+          <Img
+            mobile={drapeauMobile}
             src={drapeau}
             alt="Tototte aux couleurs de la France"
             className={`absolute top-8 left-1/2 -translate-x-1/2 w-[78%] ${zoom}`}
@@ -70,7 +77,8 @@ export default function ProductSection() {
           <Texte titre="innovante">
             Technologies de pointe offrant une expérience de suçotage révolutionnaire et inégalée.
           </Texte>
-          <img
+          <Img
+            mobile={profilMobile}
             src={profil}
             alt="Tototte avec son plug rouge"
             className={`absolute -right-6 -bottom-2 w-[92%] max-w-none ${zoom}`}
@@ -82,7 +90,8 @@ export default function ProductSection() {
           <Texte titre="savoureuse">
             Palette de saveurs exquises pour une expérience de suçotage délicieusement satisfaisante et immersive.
           </Texte>
-          <img
+          <Img
+            mobile={presentoirMobile}
             src={presentoir}
             alt="Présentoir des plugs de saveurs"
             className={`absolute right-0 bottom-0 w-[88%] md:w-[64%] max-w-none ${zoom}`}

@@ -1,5 +1,8 @@
 import telephone from "../../assets/img/telephone-musique.mp4";
 import telephonePoster from "../../assets/img/telephone-musique-poster.webp";
+import telephoneMobile from "../../assets/img/telephone-musique-mobile.mp4";
+import telephonePosterMobile from "../../assets/img/telephone-musique-poster-mobile.webp";
+import { Video } from "./Media";
 import { reveal } from "../../lib/reveal";
 
 export default function MusiqueSection() {
@@ -14,14 +17,17 @@ export default function MusiqueSection() {
     >
       {/* Cadre ≈736 × 383 px, bordure fine, sans fond : le beige passe au travers */}
       <div {...reveal()} className="max-w-[736px] mx-auto rounded border border-[#bcaea8] overflow-hidden">
-        <video
+        <Video
+          src={telephone}
+          mobile={telephoneMobile}
+          poster={telephonePoster}
+          posterMobile={telephonePosterMobile}
           autoPlay
           loop
           muted
           playsInline
           preload="none"
-          poster={telephonePoster}
-          src={telephone}
+          differe
           className="w-full aspect-[736/383] object-cover block mix-blend-multiply"
           aria-label="Animation : la tototte connectée en Bluetooth à un téléphone qui joue de la musique"
         />

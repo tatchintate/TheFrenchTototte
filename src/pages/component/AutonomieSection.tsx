@@ -1,4 +1,6 @@
 import cristal from "../../assets/img/tototte-cristal-face.webp";
+import cristalMobile from "../../assets/img/tototte-cristal-face-mobile.webp";
+import { Img } from "./Media";
 import { reveal } from "../../lib/reveal";
 import Compteur from "./Compteur";
 
@@ -23,7 +25,8 @@ export default function AutonomieSection() {
         <div className="relative md:absolute md:left-[35px] md:top-[190px] h-[340px] md:w-[560px] md:h-[553px] flex items-center justify-center my-8 md:my-0">
           {/* Apparition puis flottement lent */}
           <div {...reveal(200)}>
-          <img
+          <Img
+            mobile={cristalMobile}
             src={cristal}
             alt="Tototte cristal vue de face"
             loading="lazy"

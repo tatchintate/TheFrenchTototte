@@ -1,5 +1,8 @@
 import heroVideo from "../../assets/img/hero.mp4";
 import heroPoster from "../../assets/img/hero-poster.webp";
+import heroMobile from "../../assets/img/hero-mobile.mp4";
+import heroPosterMobile from "../../assets/img/hero-poster-mobile.webp";
+import { Video } from "./Media";
 import france from "../../assets/img/france.svg";
 import { reveal } from "../../lib/reveal";
 import ScrollCue from "./ScrollCue";
@@ -9,15 +12,17 @@ export default function HeroSection() {
     <section className="relative">
       {/* Vidéo sur la hauteur de l'écran, qui se fond dans le crème */}
       <div className="absolute inset-x-0 top-0 h-[64vh] min-h-[420px] md:h-screen md:min-h-[640px] overflow-hidden">
-        <video
+        <Video
+          src={heroVideo}
+          mobile={heroMobile}
+          poster={heroPoster}
+          posterMobile={heroPosterMobile}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
-          poster={heroPoster}
           className="w-full h-full object-cover animate-zoom-hero"
-          src={heroVideo}
         />
         <div className="absolute inset-x-0 bottom-0 h-1/3 md:h-1/2 bg-gradient-to-b from-transparent via-creme/80 to-creme" />
       </div>

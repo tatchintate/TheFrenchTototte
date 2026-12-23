@@ -1,4 +1,6 @@
 import animation from "../../assets/img/tototte-animation.webp";
+import animationMobile from "../../assets/img/tototte-animation-mobile.webp";
+import { Img } from "./Media";
 import { reveal } from "../../lib/reveal";
 import ScrollCue from "./ScrollCue";
 
@@ -20,8 +22,9 @@ export default function TechnologieSection() {
             }}
           />
         </div>
-        <img
+        <Img
           {...reveal()}
+          mobile={animationMobile}
           src={animation}
           alt="Tototte qui tourne avec son plug rouge"
           loading="lazy"
